@@ -3,14 +3,17 @@ out/
 *.class
 *.jar
 
-# temporary files
+# temporary helper files
 sources.txt
 
-# IDE
+# IDE files
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
 
-# OS
+# OS files
 Thumbs.db
 .DS_Store
