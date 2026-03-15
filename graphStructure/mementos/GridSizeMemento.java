@@ -69,3 +69,4 @@ public class GridSizeMemento implements MementoInterface
     return false;
   }
 }
+

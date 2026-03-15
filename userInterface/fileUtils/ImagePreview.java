@@ -102,3 +102,4 @@ public class ImagePreview extends JComponent implements PropertyChangeListener
     }
   }
 }
+

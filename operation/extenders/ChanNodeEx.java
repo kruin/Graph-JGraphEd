@@ -83,3 +83,4 @@ public class ChanNodeEx extends NodeExtender
     return refNode.getLocation() + " " + gridX + " " + gridY + " " + boundX + " " + boundWidth + " " + boundY + " " + boundHeight + " " + subTreeSize;
   }
 }
+

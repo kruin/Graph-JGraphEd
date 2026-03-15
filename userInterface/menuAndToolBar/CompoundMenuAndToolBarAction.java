@@ -109,3 +109,4 @@ public class CompoundMenuAndToolBarAction extends MenuAndToolBarAction
     return bc;
   }
 }
+

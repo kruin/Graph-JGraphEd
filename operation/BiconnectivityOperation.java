@@ -33,7 +33,7 @@ public class BiconnectivityOperation
       {
         Vector newEdges = new Vector();
         Graph graph = oldGraph.copy(copyData);
-        Enumeration enum, enum2;
+        Enumeration enumeration, enumeration2;
         BiCompNodeEx tempNode, otherNode;
         BiCompEdgeEx tempEdge;
         int i = 0;
@@ -42,20 +42,20 @@ public class BiconnectivityOperation
         Stack edgeStack = new Stack();
 
         Vector nodes = graph.createNodeExtenders(new BiCompNodeEx().getClass());
-        enum = nodes.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = nodes.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempNode = (BiCompNodeEx)enum.nextElement();
+          tempNode = (BiCompNodeEx)enumeration.nextElement();
           tempNode.setNumber(0);
           tempNode.setLowNumber(0);
           tempNode.setParent(null);
         }
 
         Vector edges = graph.createEdgeExtenders(new BiCompEdgeEx().getClass());
-        enum = edges.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = edges.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempEdge = (BiCompEdgeEx)enum.nextElement();
+          tempEdge = (BiCompEdgeEx)enumeration.nextElement();
           tempEdge.setIsUsed(false);
         }
 
@@ -71,14 +71,14 @@ public class BiconnectivityOperation
             nodeStack.push(tempNode);
           }
 
-          enum = tempNode.incidentEdges().elements();
+          enumeration = tempNode.incidentEdges().elements();
           flag = false;
           hasUnusedEdges = false;
           alreadyVisited = false;
 
-          while ( enum.hasMoreElements() )
+          while ( enumeration.hasMoreElements() )
           {
-            tempEdge = (BiCompEdgeEx)enum.nextElement();
+            tempEdge = (BiCompEdgeEx)enumeration.nextElement();
             if ( !tempEdge.isUsed() )
             {
               tempEdge.setIsUsed(true);
@@ -169,11 +169,11 @@ public class BiconnectivityOperation
 
               graphs.addElement(newGraph.copyEdges(EdgeExtender.toEdge(newEdges), copyData));
 
-              enum2 = ((BiCompNodeEx)nodes.firstElement()).incidentEdges().elements();
+              enumeration2 = ((BiCompNodeEx)nodes.firstElement()).incidentEdges().elements();
               boolean flag2 = false;
-              while ( enum2.hasMoreElements() )
+              while ( enumeration2.hasMoreElements() )
               {
-                if ( !((BiCompEdgeEx)enum2.nextElement()).isUsed() )
+                if ( !((BiCompEdgeEx)enumeration2.nextElement()).isUsed() )
                   flag2 = true;
               }
               if ( !flag2 )
@@ -209,7 +209,7 @@ public class BiconnectivityOperation
 
       if ( !startNode.hasNoIncidentEdges() )
       {
-        Enumeration enum, enum2;
+        Enumeration enumeration, enumeration2;
         BiCompNodeEx tempNode, otherNode;
         BiCompEdgeEx tempEdge;
         int i = 0;
@@ -219,10 +219,10 @@ public class BiconnectivityOperation
         Stack nodeStack = new Stack();
         Stack edgeStack = new Stack();
 
-        enum = connectedNodes.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = connectedNodes.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempNode = (BiCompNodeEx)enum.nextElement();
+          tempNode = (BiCompNodeEx)enumeration.nextElement();
           tempNode.setNumber(0);
           tempNode.setLowNumber(0);
           tempNode.setParent(null);
@@ -230,10 +230,10 @@ public class BiconnectivityOperation
         }
 
         edges = g.getEdgeExtenders(NodeExtender.toNode(connectedNodes));
-        enum = edges.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = edges.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempEdge = (BiCompEdgeEx)enum.nextElement();
+          tempEdge = (BiCompEdgeEx)enumeration.nextElement();
           tempEdge.setIsUsed(false);
           tempEdge.setSubGraphNumber(0);
           tempEdge.setWasAdded(false);
@@ -250,14 +250,14 @@ public class BiconnectivityOperation
             nodeStack.push(tempNode);
           }
 
-          enum = tempNode.incidentEdges().elements();
+          enumeration = tempNode.incidentEdges().elements();
           flag = false;
           hasUnusedEdges = false;
           alreadyVisited = false;
 
-          while ( enum.hasMoreElements() )
+          while ( enumeration.hasMoreElements() )
           {
-            tempEdge = (BiCompEdgeEx)enum.nextElement();
+            tempEdge = (BiCompEdgeEx)enumeration.nextElement();
             if ( !tempEdge.isUsed() )
             {
               tempEdge.setIsUsed(true);
@@ -347,11 +347,11 @@ public class BiconnectivityOperation
               }
 
               subGraphNumber++;
-              enum2 = ((BiCompNodeEx)connectedNodes.firstElement()).incidentEdges().elements();
+              enumeration2 = ((BiCompNodeEx)connectedNodes.firstElement()).incidentEdges().elements();
               boolean flag2 = false;
-              while ( enum2.hasMoreElements() )
+              while ( enumeration2.hasMoreElements() )
               {
-                if ( !((BiCompEdgeEx)enum2.nextElement()).isUsed() )
+                if ( !((BiCompEdgeEx)enumeration2.nextElement()).isUsed() )
                   flag2 = true;
               }
               if ( !flag2 )
@@ -371,18 +371,18 @@ public class BiconnectivityOperation
         }
         while ( true );
 
-        enum = separatingNodes.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = separatingNodes.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempNode = (BiCompNodeEx)enum.nextElement();
+          tempNode = (BiCompNodeEx)enumeration.nextElement();
           tempNode.setParent(null);
           tempNode.setIsOld(false);
         }
 
-        enum = edges.elements();
-        while ( enum.hasMoreElements() )
+        enumeration = edges.elements();
+        while ( enumeration.hasMoreElements() )
         {
-          tempEdge = (BiCompEdgeEx)enum.nextElement();
+          tempEdge = (BiCompEdgeEx)enumeration.nextElement();
           tempEdge.setIsUsed(false);
           tempEdge.setWasAdded(false);
         }

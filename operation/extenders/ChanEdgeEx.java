@@ -9,3 +9,4 @@ public class ChanEdgeEx extends EdgeExtender
     super();
   }
 }
+

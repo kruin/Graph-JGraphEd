@@ -142,3 +142,4 @@ public class ChanDialog extends GraphEditorDialog implements ActionListener
     // do nothing, let this be overriden...
   }
 }
+

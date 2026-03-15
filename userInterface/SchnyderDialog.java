@@ -130,3 +130,4 @@ public class SchnyderDialog extends GraphEditorDialog implements ActionListener
     // do nothing, let this be overriden...
   }
 }
+

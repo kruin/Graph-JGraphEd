@@ -36,7 +36,7 @@ public class DepthFirstSearchOperation
       resetDFSData( nodes, edges );
     }
     Vector returnVector = new Vector(); // should this be ref or ex?
-    Enumeration enum, enum2;
+    Enumeration enumeration, enumeration2;
     DFSNodeEx tempNode, otherNode;
     DFSEdgeEx tempEdge;
     int i = 0;
@@ -54,14 +54,14 @@ public class DepthFirstSearchOperation
         returnVector.addElement(tempNode);
       }
 
-      enum = tempNode.incidentEdges().elements();
+      enumeration = tempNode.incidentEdges().elements();
       flag = false;
       hasUnusedEdges = false;
       alreadyVisited = false;
 
-      while ( enum.hasMoreElements() )
+      while ( enumeration.hasMoreElements() )
       {
-        tempEdge = (DFSEdgeEx)enum.nextElement();
+        tempEdge = (DFSEdgeEx)enumeration.nextElement();
         if ( !tempEdge.isUsed() )
         {
           tempEdge.setIsUsed(true);
@@ -98,11 +98,11 @@ public class DepthFirstSearchOperation
         }
         if ( !flag )
         {
-          enum2 = startNode.incidentEdges().elements();
+          enumeration2 = startNode.incidentEdges().elements();
           boolean flag2 = false;
-          while ( enum2.hasMoreElements() )
+          while ( enumeration2.hasMoreElements() )
           {
-            if ( !((DFSEdgeEx)enum2.nextElement()).isUsed() )
+            if ( !((DFSEdgeEx)enumeration2.nextElement()).isUsed() )
               flag2 = true;
           }
           if ( !flag2 )
@@ -176,22 +176,22 @@ public class DepthFirstSearchOperation
 
   private static void resetDFSData(Vector nodes, Vector edges)
   {
-    Enumeration enum;
+    Enumeration enumeration;
     DFSNodeEx tempNode;
     DFSEdgeEx tempEdge;
-    enum = nodes.elements();
-    while ( enum.hasMoreElements() )
+    enumeration = nodes.elements();
+    while ( enumeration.hasMoreElements() )
     {
-      tempNode = (DFSNodeEx)enum.nextElement();
+      tempNode = (DFSNodeEx)enumeration.nextElement();
       tempNode.setNumber(0);
       tempNode.setLowNumber(0);
       tempNode.setParent(null);
     }
 
-    enum = edges.elements();
-    while ( enum.hasMoreElements() )
+    enumeration = edges.elements();
+    while ( enumeration.hasMoreElements() )
     {
-      tempEdge = (DFSEdgeEx)enum.nextElement();
+      tempEdge = (DFSEdgeEx)enumeration.nextElement();
       tempEdge.setIsUsed(false);
       tempEdge.setIsBackEdge(false);
     }

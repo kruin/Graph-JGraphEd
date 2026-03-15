@@ -1003,3 +1003,4 @@ public class GIFOutputStream extends FilterOutputStream
 
 	/******** END OF IMPORTED GIF COMPRESSION CODE ********/
 }
+

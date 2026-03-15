@@ -59,3 +59,4 @@ public class GraphFileView extends FileView
     return icon;
   }
 }
+

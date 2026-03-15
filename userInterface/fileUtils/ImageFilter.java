@@ -51,3 +51,4 @@ public class ImageFilter extends FileFilter {
     return "Image Files (GIF & JPG)";
   }
 }
+

@@ -87,3 +87,4 @@ public class ImageFileView extends FileView
     return icon;
   }
 }
+

@@ -8,7 +8,9 @@ import javax.swing.event.*;
 import java.io.*;
 import java.awt.geom.*;
 import java.awt.image.*;
-import com.sun.image.codec.jpeg.*;
+/**import com.sun.image.codec.jpeg.*;
+old version, instead:import javax.imageio.ImageIO;**/
+import javax.imageio.ImageIO;
 import graphStructure.*;
 import userInterface.fileUtils.*;
 import userInterface.modes.*;
@@ -353,11 +355,14 @@ public class GraphEditor extends JPanel
           }
           else
           {
-            JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(out);
+           /** 
+		   JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(out);
             JPEGEncodeParam param = encoder.getDefaultJPEGEncodeParam(imageToSave);
             param.setQuality(1.0f, false);
             encoder.setJPEGEncodeParam(param);
             encoder.encode(imageToSave);
+			replaced by ImageIO.write(imageToSave, "jpg", out);**/
+			ImageIO.write(imageToSave, "jpg", out);
           }
           out.close();
         }
